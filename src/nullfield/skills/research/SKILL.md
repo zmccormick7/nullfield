@@ -107,9 +107,12 @@ Choose the relevant checks from the method references; do not manufacture a
 universal significance threshold or a fixed battery for every research question.
 
 Create a study with `nullfield study create --session UUID --title 'QUESTION' --file
-/absolute/plan.md`. Plans are editable Markdown; each recorded run freezes a
-copy of the plan as it existed before execution. A frozen copy records timing;
-it does not prove an untouched holdout or prevent access to data.
+/absolute/plan.md`. This copies the plan into the notebook as `plan.md` in the
+study's directory (the `path` in the result). That copy is the study's plan from
+then on: edit it there, because later edits to the file you passed in are not
+seen. Each recorded run also stores a copy of the plan as it stood before
+execution. These copies record timing; they do not prove an untouched holdout
+or prevent access to data.
 
 Prefer experiments that distinguish explanations. Track variants and changes
 prompted by observed outcomes. A reused evaluation period remains inspected
@@ -127,8 +130,9 @@ nullfield run start --session UUID --study STUDY_UUID --cwd /absolute/code/path 
 
 Use an appropriate budget; inputs are resolved against `--cwd`. All nullfield options
 precede `--`; the remaining arguments are executed directly, without a shell.
-The result contains the run UUID and paths to stdout, stderr, metadata, and the
-frozen plan. A nonzero CLI exit still leaves a run record. Read the output files
+The result contains the run UUID and the run directory (`path`), which holds
+`stdout.log`, `stderr.log`, `record.json`, and the run's copy of the plan. A
+nonzero CLI exit still leaves a run record. Read the output files
 to assess the result. A completed process is not a validated research finding.
 
 For anything that may outlast one tool call, start the run with `--detach`
@@ -153,7 +157,9 @@ prefixes of 8 or more characters.
 Freeze a study's plan with `nullfield study freeze --session UUID STUDY_UUID`
 before its first evaluation on holdout data, and before looking at any
 outcome the plan's decision depends on. After freezing, change the plan only
-by editing `plan.md` and freezing again with `--note` stating what changed,
+by editing the study's `plan.md` in the notebook (under the `path` from
+`study read`, not the file given to `study create`) and freezing again with
+`--note` stating what changed,
 why, and which results were visible; this records an amendment and never
 overwrites the earlier version. Check `plan_status` in `study read`: a
 `drifted` plan has unrecorded edits. The ledger refuses a holdout evaluation
@@ -231,7 +237,7 @@ budget determine whether to continue autonomously.
 ## Sessions and continuation
 
 Research-session IDs belong to nullfield, not to the host's native session system.
-They persist in the registry, but this MVP does not install lifecycle hooks.
+They persist in the registry, but nullfield does not install host lifecycle hooks.
 Carry the UUID in handoff summaries. If unavailable, ask for the project or
 session, or use the explicit project in the user's request to start a new one.
 Switching projects creates a new research session; other sessions are unaffected.

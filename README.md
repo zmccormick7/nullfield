@@ -125,7 +125,7 @@ Later, a new study wants to try a filtered variant on the same holdout:
 $ nullfield run start --project momentum --study 736a3fe6 --cwd code --sample holdout:evaluate -- python backtest.py
 nullfield: Recording evaluate on sample holdout conflicts with the ledger:
 - prior use 8dbc33e2-...: evaluate on 2026-09-23 by study 'Does the signal survive costs?' (29138de6-...)
-Nothing was recorded. If this use is intended, rerun with --acknowledge-conflicts and label the result as using previously seen data.
+Nothing was recorded. Overriding the ledger is the user's decision: an agent should stop and ask. To proceed, rerun with --acknowledge-conflicts and label the result as using previously seen data.
 ```
 
 The run doesn't start and nothing is written. If you do want to reuse the holdout,
