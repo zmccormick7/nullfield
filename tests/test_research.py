@@ -668,6 +668,38 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(custom.read_text(), "Keep this user's file")
         self.assertTrue(skill.is_file())
 
+    def test_skill_installs_under_its_own_name_and_upgrades_untouched_files(self):
+        target = self.root / "skills"
+        skill = Path(install_skill("claude", target)[0])
+        self.assertEqual(skill, (target / "nullfield/SKILL.md").resolve())
+        self.assertIn("\nname: nullfield\n", skill.read_text())
+        # A reinstall from another environment embeds a different CLI path: an upgrade, not a user edit.
+        with patch("nullfield.integration.sys.executable", "/elsewhere/bin/python"):
+            install_skill("claude", target)
+        self.assertIn("/elsewhere/bin/python -m nullfield", skill.read_text())
+        skill.write_text(skill.read_text() + "\nMy own note\n")
+        with self.assertRaisesRegex(ResearchError, "edited after nullfield installed them"):
+            install_skill("claude", target)
+        self.assertIn("My own note", skill.read_text())
+
+    def test_skill_never_replaces_a_skill_it_did_not_install(self):
+        target = self.root / "skills"
+        foreign = target / "research/SKILL.md"
+        foreign.parent.mkdir(parents=True)
+        foreign.write_text("Someone else's research skill")
+        with self.assertRaisesRegex(ResearchError, r"(?s)did not install.*--name NAME"):
+            install_skill("claude", target, name="research")
+        self.assertEqual(foreign.read_text(), "Someone else's research skill")
+        self.assertFalse((foreign.parent / "references").exists())
+        installed = install_skill("claude", target, name="quant-research")
+        self.assertIn("\nname: quant-research\n", Path(installed[0]).read_text())
+        self.assertEqual(foreign.read_text(), "Someone else's research skill")
+        with self.assertRaises(ResearchError):
+            install_skill("claude", target, name="Not A Name")
+        result = self.cli("skills", "install", "--agent", "codex", "--target", str(target), "--name", "research")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("did not install", result.stderr)
+
     def test_both_hosts_are_checked_before_installing_either_bundle(self):
         home = self.root / "user-home"
         claude_target = home / ".claude/skills"
@@ -682,7 +714,7 @@ class ResearchTests(unittest.TestCase):
             paths = install_skill("both", force=True)
         self.assertTrue(all(Path(path).is_file() for path in paths))
         self.assertEqual(len(paths), 2 * len(installed))
-        self.assertEqual((home / ".agents/skills/research/references" / reference.name).read_text(), reference.read_text())
+        self.assertEqual((home / ".agents/skills/nullfield/references" / reference.name).read_text(), reference.read_text())
 
 
 if __name__ == "__main__":

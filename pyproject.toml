@@ -5,14 +5,33 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nullfield"
 version = "0.1.0"
-description = "A research notebook for coding agents: pre-registered studies, recorded runs, and an evaluation-data ledger"
+description = "A research notebook for coding agents doing quantitative research: pre-registered studies, recorded runs, and an evaluation-data ledger"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["quantitative-research", "backtesting", "preregistration", "holdout", "research-notebook",
+            "provenance", "coding-agents", "claude-code", "codex"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering",
+]
 dependencies = []
 
 [project.urls]
 Repository = "https://github.com/zmccormick7/nullfield"
+Documentation = "https://github.com/zmccormick7/nullfield/blob/main/docs/guide.md"
+Changelog = "https://github.com/zmccormick7/nullfield/blob/main/CHANGELOG.md"
 Issues = "https://github.com/zmccormick7/nullfield/issues"
 
 [project.scripts]

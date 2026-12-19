@@ -20,11 +20,11 @@ def main():
         code.mkdir()
         script = code / "experiment.py"
         script.write_text("gross = 0.01\ncost = 0.02\nprint(f'net={gross-cost:.3f}')\n")
-        for alias in ("options-rv", "independent-study"):
+        for alias in ("momentum", "independent-study"):
             nullfield("project", "create", alias, "--name", alias, "--objective", "Exercise research record keeping.")
             nullfield("resource", "add", "--project", alias, "code", str(code), "--kind", "directory")
-        codex = nullfield("session", "start", "options-rv", "--agent", "codex")["id"]
-        claude = nullfield("session", "start", "options-rv", "--agent", "claude")["id"]
+        codex = nullfield("session", "start", "momentum", "--agent", "codex")["id"]
+        claude = nullfield("session", "start", "momentum", "--agent", "claude")["id"]
         study = nullfield("study", "create", "--session", codex, "--title", "Synthetic cost example",
                    "--plan", "Check the arithmetic of a made-up gross return and cost. This is not market evidence.")
         run = nullfield("run", "start", "--session", codex, "--study", study["id"], "--cwd", str(code),
