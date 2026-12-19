@@ -1,14 +1,19 @@
 # nullfield
 
-**A research notebook for coding agents.**
+[![Tests](https://github.com/zmccormick7/nullfield/actions/workflows/tests.yml/badge.svg)](https://github.com/zmccormick7/nullfield/actions/workflows/tests.yml)
+
+**A research notebook for coding agents doing quantitative research.**
 
 nullfield gives Claude Code and Codex a durable record of what was tried, what was
 found, and which data has already been looked at. It also refuses to let a study
-quietly reuse a holdout.
+quietly reuse a holdout. It is built for quantitative finance: signals, backtests, and
+cost studies.
 
-Python 3.11+ · no runtime dependencies · local files, no server · MIT
+Python 3.11+ · macOS and Linux · no runtime dependencies · local files, no server · MIT
 
 > **Status:** early (v0.1). The CLI and notebook format may still change.
+
+![Terminal recording: nullfield refuses to evaluate a new study on a holdout that an earlier study already used, and refuses again when the same dates are given a new sample name.](https://raw.githubusercontent.com/zmccormick7/nullfield/main/docs/demo.svg)
 
 ## Why
 
@@ -40,8 +45,9 @@ agent still does the research. nullfield makes it remember, cite, and account fo
 - **Corrections that stick.** A new entry can supersede an old one. Search and context
   then show the old result as superseded, flag every entry whose evidence rests on it,
   and nothing is rewritten.
-- **A research skill for your agent.** One command installs the workflow and methods
-  guidance into Claude Code or Codex.
+- **A quant research skill for your agent.** One command installs the workflow into
+  Claude Code or Codex, with methods guidance on overfitting, costs, executable prices,
+  and whether a measurement matches the trade.
 
 ## Install
 
@@ -49,6 +55,10 @@ agent still does the research. nullfield makes it remember, cite, and account fo
 uv tool install git+https://github.com/zmccormick7/nullfield   # or: pipx install git+...
 nullfield skills install --agent claude                             # or: codex, both
 ```
+
+The skill installs as `nullfield`. To invoke it by another name, add `--name`, for
+example `--name research`. After an upgrade, run the install again to refresh the skill.
+It never replaces a file you edited, or a skill it didn't install, without `--force`.
 
 ## Use it with your agent
 
@@ -60,8 +70,8 @@ nullfield project create momentum --name "Momentum costs" \
 ```
 
 ```text
-/research momentum does a volatility filter rescue the signal?     # Claude Code
-$research momentum does a volatility filter rescue the signal?     # Codex
+/nullfield momentum does a volatility filter rescue the signal?     # Claude Code
+$nullfield momentum does a volatility filter rescue the signal?     # Codex
 ```
 
 The skill has the agent:
@@ -150,9 +160,9 @@ A small SQLite registry holds only local aliases, paths, and sessions.
 
 ## Documentation
 
-- **[Guide](docs/guide.md):** every command and option, sessions, detached runs, ledger
+- **[Guide](https://github.com/zmccormick7/nullfield/blob/main/docs/guide.md):** every command and option, sessions, detached runs, ledger
   rules, the on-disk format, and moving notebooks between machines.
-- **[The research skill](src/nullfield/skills/research/SKILL.md)** and its method
+- **[The research skill](https://github.com/zmccormick7/nullfield/blob/main/src/nullfield/skills/research/SKILL.md)** and its method
   references, which cover experiment design, measurement and validation, model-assisted
   measurement, and research records.
 
@@ -163,6 +173,13 @@ registry, with no runtime dependencies.
 
 **Do I need an agent?** No. The CLI works on its own. The skill is how Claude Code and
 Codex use it.
+
+**Is it only for quant finance?** The skill is. Its methods guidance is written for
+trading research. The CLI is not: projects, preregistration, recorded runs, and the
+ledger work for any empirical study with held-out data.
+
+**Does it run on Windows?** Not natively. Run supervision relies on POSIX process groups
+and signals, so use WSL.
 
 **Does it store my data?** No. Datasets stay where they are. nullfield stores
 fingerprints, plans, logs, and declared output files under a size budget (5 MB per run by

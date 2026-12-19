@@ -1,9 +1,9 @@
 ---
-name: research
+name: nullfield
 description: >-
   Work on quant research projects with the nullfield CLI: select or resume a project,
   consult its notebook, design discriminating experiments, audit measurements,
-  and preserve evidence and corrections. Use when the user invokes research with
+  and preserve evidence and corrections. Use when the user invokes this skill with
   a project alias or asks to continue a registered quantitative research study.
 ---
 
