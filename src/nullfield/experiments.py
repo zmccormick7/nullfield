@@ -275,6 +275,8 @@ def launch_supervisor(path: Path, startup_timeout: float = 30) -> dict:
 def alive(pid: int | None) -> bool:
     if not pid:
         return False
+    if os.name != "posix":
+        return True  # Signal 0 is a probe only on POSIX; on Windows os.kill would terminate the process.
     try:
         os.kill(pid, 0)
     except ProcessLookupError:

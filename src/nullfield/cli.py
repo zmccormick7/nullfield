@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -11,7 +12,7 @@ from pathlib import Path
 
 from . import __version__
 from .experiments import run_experiment, stop_run, wait_run
-from .integration import install_skill
+from .integration import SKILL_NAME, install_skill
 from .ledger import PURPOSES, ROLES, define_sample, list_samples, record_use, show_sample
 from .store import (ENTRY_KINDS, STUDY_STATES, ResearchError, Store, add_entry, annotate, context,
                     create_study, freeze_study, get_record, list_records, search,
@@ -54,7 +55,7 @@ def sample_use(value: str) -> tuple[str, str]:
 
 
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(prog="nullfield", description="Shared research projects and notebooks for Codex and Claude Code.")
+    root = argparse.ArgumentParser(prog="nullfield", description="A research notebook for quantitative research with Codex and Claude Code.")
     root.add_argument("--version", action="version", version=f"nullfield {__version__}")
     root.add_argument("--home", type=Path, help="Local registry directory (default: NULLFIELD_HOME or ~/.nullfield)")
     commands = root.add_subparsers(dest="command", required=True)
@@ -192,7 +193,10 @@ def parser() -> argparse.ArgumentParser:
     install = skills.add_parser("install")
     install.add_argument("--agent", choices=("codex", "claude", "both"), required=True)
     install.add_argument("--target", type=Path, help="Override the host's skills parent directory")
-    install.add_argument("--force", action="store_true", help="Replace locally modified files from the packaged research skill")
+    install.add_argument("--name", default=SKILL_NAME,
+                         help=f"Skill name, which is also how the agent invokes it (default: {SKILL_NAME})")
+    install.add_argument("--force", action="store_true",
+                         help="Replace skill files that were edited locally or that nullfield did not install")
     return root
 
 
@@ -272,10 +276,14 @@ def run_exit_code(record: dict) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    if os.name != "posix":
+        # Run supervision relies on POSIX process groups and signals.
+        print("nullfield: runs on macOS and Linux only. On Windows, use it inside WSL.", file=sys.stderr)
+        return 1
     store = None
     try:
         if args.command == "skills":
-            result = {"installed": install_skill(args.agent, args.target, args.force)}
+            result = {"skill": args.name, "installed": install_skill(args.agent, args.target, args.force, args.name)}
         else:
             store = Store(args.home)
             result = dispatch(store, args)

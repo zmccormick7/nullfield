@@ -15,7 +15,8 @@ nullfield is and why you would use it, start with the [README](../README.md).
 
 ## Install
 
-Clone the repository and install using Python 3.11 or newer (for example, Python 3.12):
+nullfield runs on macOS and Linux (on Windows, inside WSL). Clone the repository and
+install using Python 3.11 or newer (for example, Python 3.12):
 
 ```bash
 git clone https://github.com/zmccormick7/nullfield.git
@@ -67,19 +68,29 @@ nullfield skills install --agent both
 # Or: --agent codex / --agent claude
 ```
 
-This writes the shared skill with its local CLI command into `research/SKILL.md`
-and its method references into `research/references/`,
+This writes the shared skill with its local CLI command into `nullfield/SKILL.md`
+and its method references into `nullfield/references/`,
 under `~/.agents/skills` for Codex and
 `~/.claude/skills` for Claude Code. `--target /path/to/skills` overrides the
-destination for a single agent. It checks all bundled files for local changes
-before writing and preserves them unless you explicitly pass `--force`.
-Additional user-created files are left in place. No host configuration files are modified.
+destination for a single agent. `--name NAME` installs the skill under another
+name, which is also how the agent invokes it.
+
+The installer records what it wrote in `.nullfield-install.json` beside the skill.
+On a later install it replaces files that are still exactly what it wrote, so
+upgrading nullfield or moving its environment needs no flag. It checks every
+bundled file before writing anything and refuses, naming the files, when one was
+edited locally or when the directory holds a skill nullfield did not install.
+`--force` replaces those files. Additional user-created files are left in place.
+No host configuration files are modified.
+
+Installs made before the skill was renamed live in a `research` directory. Delete
+that directory, or keep the old name with `--name research --force`.
 
 Then invoke it in your existing agent:
 
 ```text
-Codex:       $research momentum
-Claude Code: /research momentum
+Codex:       $nullfield momentum
+Claude Code: /nullfield momentum
 ```
 
 Ask it to continue a named study or investigate a question. The skill selects
@@ -403,3 +414,8 @@ python examples/demo.py
 The demo creates disposable projects, binds both agents, runs a synthetic command,
 records a finding, and verifies isolation. It uses no model APIs, touches no real
 research data, and does not install skills or change your registry.
+
+To release, set the new version in `pyproject.toml` and `src/nullfield/__init__.py`,
+add it to `CHANGELOG.md`, and push a `vX.Y.Z` tag. The Release workflow checks the
+tag against both versions, builds and tests the package, creates the GitHub release,
+and publishes to PyPI through trusted publishing.
