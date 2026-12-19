@@ -1,5 +1,6 @@
 # nullfield
 
+[![PyPI](https://img.shields.io/pypi/v/nullfield)](https://pypi.org/project/nullfield/)
 [![Tests](https://github.com/zmccormick7/nullfield/actions/workflows/tests.yml/badge.svg)](https://github.com/zmccormick7/nullfield/actions/workflows/tests.yml)
 
 **A research notebook for coding agents doing quantitative research.**
@@ -53,8 +54,8 @@ agent still does the research. nullfield makes it remember, cite, and account fo
 ## Install
 
 ```bash
-uv tool install git+https://github.com/zmccormick7/nullfield   # or: pipx install git+...
-nullfield skills install --agent claude                             # or: codex, both
+uv tool install nullfield                  # or: pipx install nullfield
+nullfield skills install --agent claude    # or: codex, both
 ```
 
 The skill installs as `nullfield`. To invoke it by another name, add `--name`, for
