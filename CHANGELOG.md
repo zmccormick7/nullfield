@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1
+
+- The ledger's refusal message now says that overriding it is the user's decision
+  and that an agent should stop and ask before passing `--acknowledge-conflicts`.
+- The skill and guide say where a study's plan lives after `study create`, so an
+  amendment edits the notebook's copy and not the original file.
+- The skill describes a run's result accurately: the run directory and the files in it.
+- Install instructions use PyPI.
+
 ## 0.1.0
 
 First release.

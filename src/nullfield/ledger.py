@@ -143,8 +143,9 @@ def check_uses(project: dict, requests: list[tuple[str, str]], study_id: str | N
         if reasons and not acknowledge:
             raise ResearchError(f"Recording {purpose} on sample {name} conflicts with the ledger:\n- "
                                 + "\n- ".join(reasons)
-                                + "\nNothing was recorded. If this use is intended, rerun with "
-                                  "--acknowledge-conflicts and label the result as using previously seen data.")
+                                + "\nNothing was recorded. Overriding the ledger is the user's decision: an agent "
+                                  "should stop and ask. To proceed, rerun with --acknowledge-conflicts and "
+                                  "label the result as using previously seen data.")
         checked.append((sample, purpose, reasons))
     return checked
 

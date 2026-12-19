@@ -146,7 +146,7 @@ scripts may use `--project ALIAS` instead of `--session UUID`.
 
 These UUIDs are **nullfield session IDs**, not native Codex/Claude session IDs. They
 persist across nullfield process restarts. The skill carries them in conversation and
-handoff summaries; automatic host lifecycle hooks are not part of this MVP. If
+handoff summaries; nullfield does not install host lifecycle hooks. If
 the association is lost, select a project again or explicitly choose a recorded
 session with `nullfield session list`. To switch projects, start a new research session.
 
@@ -293,12 +293,14 @@ entry bodies and study plans. It includes older and negative results.
 
 ## Preregistration
 
-A plan is editable until you freeze it. Freezing stores a copy and SHA-256 of
+`study create` copies the plan into the notebook as `studies/<uuid>/plan.md`,
+and that copy is the study's plan: edit it there, not the file you passed in.
+It is editable until you freeze it. Freezing stores a copy and SHA-256 of
 `plan.md` with the ledger uses the study had already made:
 
 ```bash
 nullfield study freeze --session SESSION_UUID STUDY_UUID
-# after editing plan.md:
+# after editing the study's plan.md in the notebook:
 nullfield study freeze --session SESSION_UUID STUDY_UUID \
   --note 'Lowered the effect threshold to 0.15; only development results had been seen.'
 ```
