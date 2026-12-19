@@ -15,8 +15,17 @@ nullfield is and why you would use it, start with the [README](../README.md).
 
 ## Install
 
-nullfield runs on macOS and Linux (on Windows, inside WSL). Clone the repository and
-install using Python 3.11 or newer (for example, Python 3.12):
+nullfield runs on macOS and Linux (on Windows, inside WSL) with Python 3.11 or
+newer. Install it from PyPI as a globally available command:
+
+```bash
+uv tool install nullfield      # or: pipx install nullfield
+nullfield --help
+```
+
+`pip install nullfield` inside a virtual environment works too; activate that
+environment to use `nullfield` in a terminal. To work on nullfield itself,
+install from a clone:
 
 ```bash
 git clone https://github.com/zmccormick7/nullfield.git
@@ -24,14 +33,11 @@ cd nullfield
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-nullfield --help
 ```
 
-For a globally available command, `pipx install .` or `uv tool install .` also
-works. Activate the virtual environment to use `nullfield` in a terminal. The skill
-installer records the absolute Python command so agents can use the same
-installation even when their PATH differs. Keep that environment in place, or
-reinstall the skill with `--force` after moving the installation.
+The skill installer records the absolute Python command so agents can use the
+same installation even when their PATH differs. After upgrading nullfield or
+moving its environment, run `nullfield skills install` again to refresh the skill.
 
 ## Create a project
 
