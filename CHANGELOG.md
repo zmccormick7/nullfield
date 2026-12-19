@@ -12,6 +12,8 @@ First release.
   and detached runs with `run wait` and `run stop`.
 - Corrections: entries supersede earlier ones, and entries resting on superseded evidence
   are reported.
+- Issues: an `issue` entry names a bad commit, file, run, or entry, and every run and
+  finding that depends on it is reported as questioned until the issue is resolved.
 - A quant research skill for Claude Code and Codex, installed with `nullfield skills install`.
 
 If you installed the skill from the repository before this release, it was named
