@@ -5,9 +5,8 @@
 
 **A research notebook for coding agents doing quantitative research.**
 
-nullfield gives Claude Code and Codex a durable record of what was tried, what was
-found, and which data has already been looked at. It also refuses to let a study
-quietly reuse a holdout. It is built for quantitative finance: signals, backtests, and
+nullfield gives Claude Code and Codex a persistent record of what what hypotheses have been tested, what the results were, and which data has already been looked at. It also refuses to let a study
+reuse a holdout explicit approval. It is built for quantitative finance: signals, backtests, and
 cost studies.
 
 Python 3.11+ · macOS and Linux · no runtime dependencies · local files, no server · MIT
@@ -87,8 +86,6 @@ Your prompt only has to name the project and the question.
 
 ## Walkthrough
 
-The same workflow by hand. Output is trimmed.
-
 ```console
 $ nullfield sample define --project momentum train   --dataset prices --start 2010-01-01 --end 2013-12-31 --role development
 $ nullfield sample define --project momentum holdout --dataset prices --start 2014-01-01 --end 2016-12-31 --role holdout
@@ -117,7 +114,7 @@ $ nullfield entry add --project momentum --study 29138de6 --kind decision \
 IDs accept any unique prefix of 8 or more characters. Every record is plain Markdown or
 JSON in the project's notebook directory.
 
-## The ledger says no
+## The ledger requires explicit approval to reuse a holdout set
 
 Later, a new study wants to try a filtered variant on the same holdout:
 
